@@ -1,19 +1,262 @@
 <!DOCTYPE html>
-<html lang= "en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name = "viewport" content= "width=device-width, initial-scale = 1.0">
-        <title>Home Page</title>
-        <link rel ="stylesheet" href ="styles/main.css">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lauren Gamber, Statistician</title>
+  <meta name="description" content="Lauren Gamber is a statistics M.S. student at Montana State University working in Bayesian modeling, mixed models and text analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    </head>
+  <!-- ============================================================
+       EDIT THIS PART. Anything left as "" stays hidden on your site.
+       ============================================================ -->
+  <script>
+    const SITE = {
+      email:    "laurengamber.stats@gmail.com",
+      linkedin: "",   // "https://www.linkedin.com/in/your-name"
+      resume:   "",   // upload a PDF to the repo, then put its name: "resume.pdf"
 
+      // Upload each PDF to the repo, then use its exact file name.
+      work: [
+        { title: "Can groundhogs predict the weather?",
+          about: "Bayesian hierarchical logistic regression in Stan",
+          pdf: "groundhog-paper.pdf" },
+        { title: "How much do flowers of one species vary?",
+          about: "A statistical consulting project on how floral scent and shape vary within a species. I used mixed models in R (glmmTMB) to account for the grouped structure of the data.",
+          pdf: "" },
+        { title: "How do news outlets cover self-driving cars?",
+          about: "Topic modeling with LDA and BERTopic",
+          pdf: "self-driving-topics.pdf" },
+        { title: "Where do Monopoly players land most often?",
+          about: "M.S. writing project, in progress. I modeled the game as a Markov chain in R and compared strategies for getting out of jail. Next, I’ll model players’ decisions as a Markov decision process.",
+          pdf: "monopoly-markov-chain.pdf",
+          code: "https://github.com/laurengamber/msstats-wproj-LG" }
+      ],
 
+      // Upload each picture to the repo, then use its exact file name.
+      headshot: "headshot.jpg",
 
-    <body>
-        <h1> Mosi </h1>
-        <img src="mosi.jpg" width="400" height="500" alt="My CAT">
-        <h2> This page is entirely dedicated to my cat </h2>
-        <h3> nothing else just mosi <3 </h3>
-    </body>
+      // To add a photo, copy a line, then change the file, alt and caption.
+      photos: [
+        { file: "mosi.jpg",   alt: "Mosi the cat",  caption: "Mosi, my cat" },
+        { file: "photo1.jpg", alt: "Mountains", caption: "Mountains" }
+      ]
+    };
+  </script>
+  <!-- ==================== END OF THE EASY PART ==================== -->
+
+  <style>
+    :root {
+      --ice: #e9f1f5;
+      --snow: #ffffff;
+      --spruce: #12343b;
+      --slate: #47636b;
+      --huckleberry: #7b2558;
+      --larch: #e0a526;
+      --line: #b9cdd5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--ice); color: var(--spruce);
+      font: 400 1.0625rem/1.6 "Schibsted Grotesk", "Segoe UI", sans-serif;
+    }
+    a { color: var(--huckleberry); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--larch); outline-offset: 3px; }
+    .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(3rem, 9vw, 6.25rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+    h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 700; }
+
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: 1.25rem; }
+    nav a { color: var(--spruce); font-weight: 500; text-decoration: none; padding-block: .4rem; }
+    nav a:hover { text-decoration: underline; }
+
+    .hero { display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; align-items: flex-end; padding-block: clamp(2rem, 6vw, 5rem); }
+    .hero-text { flex: 1 1 26rem; }
+    .hero-text p { max-width: 36rem; margin-top: 1.75rem; font-size: 1.25rem; line-height: 1.5; }
+    #headshot { flex: 0 1 18rem; aspect-ratio: 4 / 5; }
+    #headshot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.5rem; font-weight: 700; }
+
+    .work { background: var(--snow); padding-block: clamp(3rem, 7vw, 5.5rem); }
+    .works { list-style: none; margin: 2rem 0 0; padding: 0; }
+    .works li { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+    .works a, .works span { font-size: 1.375rem; line-height: 1.25; font-weight: 700; }
+    .works .code { display: inline-block; margin-top: .5rem; font-size: 1.0625rem; }
+    .works p { margin-top: .4rem; color: var(--slate); max-width: 40rem; }
+
+    .about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem 4rem; padding-block: clamp(3rem, 7vw, 5.5rem); }
+    dl { margin: 0; }
+    dt { font-weight: 700; }
+    dd { margin: 0 0 1.5rem; max-width: 38rem; }
+
+    .photos { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+    #gallery { columns: 3 15rem; column-gap: 1rem; margin-top: 1.75rem; }
+    #gallery figure { margin: 0 0 1.25rem; break-inside: avoid; }
+    #gallery button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    #gallery img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: .4rem; font-size: .9375rem; color: var(--slate); }
+    .slot { display: grid; place-items: center; min-height: 14rem; height: 100%; padding: 1rem; text-align: center; border: 2px dashed var(--line); color: var(--slate); font-size: .9375rem; }
+
+    dialog { border: 0; padding: 0; background: none; max-width: 94vw; max-height: 94vh; }
+    dialog::backdrop { background: rgb(18 52 59 / .9); }
+    dialog img { display: block; max-width: 94vw; max-height: 82vh; }
+    dialog button { margin-top: .75rem; padding: .6rem 1.1rem; border: 0; background: var(--snow); color: var(--spruce); font: inherit; font-weight: 700; cursor: pointer; }
+
+    footer { background: var(--spruce); color: var(--ice); padding-block: 3rem; }
+    footer a { color: #fff; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      .about { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Lauren Gamber</h1>
+        <p>I’m a statistician finishing my master’s at Montana State University. My experience covers statistical modeling, data analysis, consulting, and teaching, on topics from ecology to news media. I enjoy tackling unfamiliar problems and learning whatever it takes to solve them.</p>
+        <div class="links" data-links></div>
+      </div>
+      <div id="headshot"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="work" id="work">
+      <div class="wrap">
+        <h2>Selected work</h2>
+
+        <ul class="works" id="works"></ul>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about">
+      <h2>About</h2>
+      <dl>
+        <dt>Statistical consulting</dt>
+        <dd>Graduate statistical consultant at Montana State University.</dd>
+        <dt>Teaching</dt>
+        <dd>Graduate teaching assistant for introductory statistics at Montana State University.</dd>
+        <dt>Education</dt>
+        <dd>M.S. in Statistics, Montana State University, expected May 2027<br>B.S. in Mathematics, Statistics Option, Montana State University, 2025</dd>
+        <dt>Tools</dt>
+        <dd>
+          R: tidyverse, ggplot2, glmmTMB, DHARMa, markovchain<br>
+          Bayesian modeling: Stan, cmdstanr, rstanarm<br>
+          Python: pandas, scikit-learn, BERTopic<br>
+          Reporting and version control: R Markdown, LaTeX, GitHub
+        </dd>
+      </dl>
+    </section>
+
+    <section class="photos wrap" id="photos">
+      <h2>Outside of work</h2>
+      <div id="gallery"></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <div class="links" data-links></div>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-label="Enlarged photo"><img alt=""><button type="button">Close photo</button></dialog>
+
+  <script>
+    // Reminders about missing photos and links show only in previews, never on github.io.
+    const preview = !location.hostname.endsWith("github.io");
+
+    // Contact links
+    document.querySelectorAll("[data-links]").forEach(box => {
+      const add = (text, url) => {
+        const a = document.createElement("a");
+        a.textContent = text; a.href = url; box.append(a);
+      };
+      if (SITE.email) add(SITE.email, "mailto:" + SITE.email);
+      if (SITE.resume) add("Resume (PDF)", SITE.resume);
+      if (SITE.linkedin) add("LinkedIn", SITE.linkedin);
+      add("GitHub", "https://github.com/laurengamber");
+    });
+
+    // Photos
+    function slot(file) {
+      const d = document.createElement("div");
+      d.className = "slot"; d.textContent = "Upload " + file + " to show it here";
+      return d;
+    }
+    const head = document.getElementById("headshot");
+    if (SITE.headshot) {
+      const img = new Image();
+      img.alt = "Lauren Gamber";
+      img.onerror = () => preview ? img.replaceWith(slot(SITE.headshot)) : head.hidden = true;
+      img.src = SITE.headshot; head.append(img);
+    } else head.hidden = true;
+
+    const gallery = document.getElementById("gallery");
+    const viewer = document.getElementById("viewer");
+    function checkGallery() {
+      const empty = !gallery.children.length;
+      document.getElementById("photos").hidden = empty;
+    }
+    SITE.photos.forEach(p => {
+      const fig = document.createElement("figure");
+      const btn = document.createElement("button");
+      const img = new Image();
+      btn.type = "button"; img.alt = p.alt;
+      img.onerror = () => {
+        if (preview) btn.replaceWith(slot(p.file)); else fig.remove();
+        checkGallery();
+      };
+      btn.onclick = () => {
+        const big = viewer.querySelector("img");
+        big.src = p.file; big.alt = p.alt; viewer.showModal();
+      };
+      btn.append(img); fig.append(btn);
+      if (p.caption) {
+        const c = document.createElement("figcaption");
+        c.textContent = p.caption; fig.append(c);
+      }
+      gallery.append(fig);
+      img.src = p.file;
+    });
+    checkGallery();
+    viewer.onclick = e => { if (e.target.tagName !== "IMG") viewer.close(); };
+
+    // Selected work: each title links to its PDF once that PDF is in the repo
+    SITE.work.forEach(w => {
+      const li = document.createElement("li");
+      const plain = document.createElement("span");
+      const p = document.createElement("p");
+      plain.textContent = w.title; p.textContent = w.about;
+      li.append(plain, p);
+      if (w.code) {
+        const c = document.createElement("a");
+        c.className = "code"; c.href = w.code; c.textContent = "View the code on GitHub";
+        li.append(c);
+      }
+      document.getElementById("works").append(li);
+      if (!w.pdf) return;
+      const a = document.createElement("a");
+      a.href = w.pdf; a.textContent = w.title + " (PDF)";
+      if (preview) return plain.replaceWith(a);
+      fetch(w.pdf, { method: "HEAD" }).then(r => { if (r.ok) plain.replaceWith(a); }).catch(() => {});
+    });
+  </script>
+</body>
 </html>
